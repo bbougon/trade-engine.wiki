@@ -37,4 +37,29 @@ Before moving to Level 2, refactoring the existing repository using AVL tree mig
 Easing representation and manipulation of floating numbers can be done using [Fixed point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) (here is an [introduction](http://www.cpplab.net/web/dsp/fp.pdf)).
 
 The basic idea is:
-- store an integer and the fractionnal part => {value: Integer, float_point_position: Integer, multiplier: Integer}, i.e {value: 1375000000, float_point_position: 2, multiplier: 100000000} gives 1375000000/100000000 = 13.75 move to float_point_position 1.375  (maybe this type is more accurate => {value: Integer, fixed_point: Integer} where fixed point is the fractionnal part and as we know what kind of object we are dealing with, we just multiply / divide with the fixed point, i.e {value: 1375, fixed_point: 1000} gives 1.375 bitcoins, {value: 1375, fixed_point: 100} gives 13.75 bitcoins).
+- store an integer and the fractional part => 
+  
+  ```json
+   {
+     "value": 1375000000, 
+     "float_point_position": 2, 
+     "multiplier": 100000000
+  }
+   ```
+  the result gives `1375000000/100000000 = 13.75` move to `float_point_position 1.375`
+  
+  Maybe this type is more accurate (where fixed point is the fractional part and as we know what kind of object we are dealing with, we just multiply / divide with the fixed point) => 
+  ```json
+  {
+    "value": 1375, 
+    "fixed_point": 1000
+  } 
+  ``` 
+  gives 1.375 if bitcoins or 1.375 if euros 
+  ```json
+  {
+    "value": 1375, 
+    "fixed_point": 100
+  } 
+  ```
+  gives 13.75 if bitcoins or 13.75 if euros

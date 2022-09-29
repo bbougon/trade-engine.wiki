@@ -14,9 +14,9 @@ Before moving to Level 2, refactoring the existing repository using AVL tree mig
             buy_price3[1.50]
             buy_price4[1.20]
             sell_price1[1.20]
-            sell_price4[1.50]
-            sell_price2[1.80]
-            sell_price3[2.00]
+            sell_price2[1.50]
+            sell_price3[1.80]
+            sell_price4[2.00]
             Orders --> buy;
             Orders --> sell;
             buy --> buy_price1

@@ -4,9 +4,33 @@
 Before moving to Level 2, refactoring the existing repository using AVL tree might be a good option:
 - ease the search of possible prices
 - node keys are prices with a set of buy/sell orders
-- buy orders tree in ascending order
-- sell orders tree in descending orders
-- have to check if we create a tree with 2 "sides": left side for buy orders, right side for sell orders
+- buy orders tree in descending order
+- sell orders tree in ascending orders
+- have to check if we create a tree with 2 "sides": left side for buy orders, right side for sale orders:
+    ```mermaid
+        graph TD;
+            buy_price1[2.00]
+            buy_price2[1.80]
+            buy_price3[1.50]
+            buy_price4[1.20]
+            sell_price1[1.20]
+            sell_price4[1.50]
+            sell_price2[1.80]
+            sell_price3[2.00]
+            Orders --> buy;
+            Orders --> sell;
+            buy --> buy_price1
+            buy_price1 --> buy_price2
+            buy_price2 --> buy_price3
+            buy_price3 --> buy_price4
+            sell --> sell_price1
+            sell_price1 --> sell_price2
+            sell_price2 --> sell_price3
+            sell_price3 --> sell_price4
+            
+     ```
+  But I am not sure how the tree will behave, maybe I'll need two trees (one for each type of order)
+- have to think about the index (id) as the search might take long
 
 ## 2022-09-27
 **Floating point precision :**

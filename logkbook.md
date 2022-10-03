@@ -1,5 +1,10 @@
 # Logbook
 
+## 2022-10-03
+I have started to implement a BST order repository. Here is the [mikado](https://miro.com/app/board/uXjVPSu3um4=/?moveToWidget=3458764534966432457&cot=14)
+
+I'll have to check the persistence in a price subset (i.e: for each same price, a set of orders exists)
+
 ## 2022-09-29
 Before moving to Level 2, refactoring the existing repository using AVL tree might be a good option:
 - ease the search of possible prices
